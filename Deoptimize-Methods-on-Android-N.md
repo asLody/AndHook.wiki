@@ -1,4 +1,4 @@
-`
+``````````
 	auto GetMainThreadGroup = Invoke<jobject(art::Runtime::*)()>(base, elf, "_ZNK3art7Runtime18GetMainThreadGroupEv");
 	auto maingroup          = (runtime->*GetMainThreadGroup)();
 	DEBUG_LOGI("maingroup = %p", maingroup);
@@ -27,7 +27,7 @@
 		DEBUG_LOGI("EnableDeoptimization called");
 	} //if
 
-	auto Deoptimize = Invoke<PTypePointer(art::instrumentation::Instrumentation::Deoptimize)>(fixed_base, elf, "_ZN3art15instrumentation15Instrumentation10DeoptimizeEPNS_9ArtMethodE");
+	auto Deoptimize = Invoke<__func_type(art::instrumentation::Instrumentation::Deoptimize)>(fixed_base, elf, "_ZN3art15instrumentation15Instrumentation10DeoptimizeEPNS_9ArtMethodE");
 	(ins->*Deoptimize)(static_cast<art::ArtMethod *>(method));
 	DEBUG_LOGI("Deoptimized method %p", method);
-`
+``````````
